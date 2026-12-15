@@ -1,0 +1,6 @@
+{
+  "appId": "es.delahorra.fichajes",
+  "appName": "Fichajes",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}

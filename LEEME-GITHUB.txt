@@ -1,0 +1,89 @@
+FICHAJES EN GITHUB
+App de Javier de la Horra. No copiar ni distribuir sin su autorizacion.
+
+Con este proyecto, GitHub hace DOS cosas solo, gratis:
+  A) Publica la app como PAGINA WEB con un enlace que funciona en Android e iPhone
+     (se instala desde el navegador).
+  B) Compila el archivo APK para Android, listo para enviar por WhatsApp.
+
+======================================================================
+PASO 0 - Crear la cuenta y el repositorio (una sola vez)
+======================================================================
+ 1. Entra en https://github.com y crea una cuenta gratuita.
+ 2. Arriba a la derecha: "+"  >  "New repository".
+      Repository name:  fichajes
+      Visibilidad: "Public"  (ver nota al final: es necesario para la web gratis)
+      Pulsa "Create repository".
+
+======================================================================
+PASO 1 - Subir los archivos (desde un ordenador)
+======================================================================
+ 1. Descomprime fichajes-github.zip.
+ 2. En la pagina del repositorio pulsa "uploading an existing file".
+ 3. Abre la carpeta descomprimida y ARRASTRA TODO SU CONTENIDO al navegador
+    (las carpetas www, ci y .github, y los archivos package.json,
+    capacitor.config.json, .gitignore, etc.). No subas la carpeta exterior.
+ 4. Abajo pulsa "Commit changes".
+ 5. COMPRUEBA que en el repositorio aparece la carpeta ".github" con
+    ".github/workflows" dentro. Si no aparece (a veces el navegador ignora las
+    carpetas ocultas), crea los dos archivos a mano:
+       - "Add file" > "Create new file"
+       - Nombre exacto:  .github/workflows/pages.yml
+         Pega el contenido del archivo pages.yml que te he enviado. "Commit changes".
+       - Otra vez "Add file" > "Create new file"
+         Nombre exacto:  .github/workflows/build-apk.yml
+         Pega el contenido de build-apk.yml. "Commit changes".
+
+   Alternativa con GitHub Desktop (https://desktop.github.com): "Add local
+   repository" con la carpeta descomprimida > "Publish repository". Sube todo,
+   incluidas las carpetas ocultas.
+
+======================================================================
+A) LA WEB (Android + iPhone)
+======================================================================
+ 1. En el repositorio: "Settings" > "Pages".
+ 2. En "Build and deployment" > "Source" elige  "GitHub Actions".
+ 3. Ve a la pestaña "Actions". Si sale un aviso, pulsa "I understand my workflows,
+    enable them". Abre "Publicar la web (GitHub Pages)" > "Run workflow".
+ 4. En 1-2 minutos aparece un tic verde. El enlace de tu app es:
+        https://TU-USUARIO.github.io/fichajes/
+    (tambien lo ves en Settings > Pages).
+ 5. Mandale ese enlace a la gente. Para instalarla:
+      ANDROID: abrir en Chrome > menu ⋮ > "Instalar app".
+      IPHONE:  abrir en Safari > boton Compartir > "Anadir a pantalla de inicio".
+
+======================================================================
+B) LA APK (solo Android)
+======================================================================
+ 1. Pestaña "Actions" > "Crear APK de Fichajes" > "Run workflow".
+    (Tambien se lanza sola cada vez que subes cambios.) Tarda 5-10 minutos.
+ 2. Al terminar (tic verde), entra en esa ejecucion y abajo, en "Artifacts",
+    descarga "Fichajes-APK". Dentro del zip esta Fichajes.apk: es el archivo
+    que puedes enviar. Quien lo reciba debe permitir "Instalar apps de origen
+    desconocido".
+ 3. Todas las APK se firman con la misma clave (carpeta ci), asi que el movil
+    las instala encima de la anterior sin perder datos.
+
+======================================================================
+ACTUALIZAR LA APP MAS ADELANTE
+======================================================================
+ 1. En GitHub abre  www/index.html  > icono del lapiz > cambia lo que quieras >
+    "Commit changes". (O sube el archivo nuevo con "Add file" > "Upload files".)
+ 2. Abre tambien  www/sw.js  y sube el numero de  fichajes-v12  a  fichajes-v13
+    (y asi sucesivamente). Si no, los moviles pueden seguir mostrando la version vieja.
+ 3. La web se republica sola en 1-2 minutos. Para la APK nueva, repite el
+    apartado B (si sigue funcionando con la clave de siempre, se instala encima).
+
+======================================================================
+NOTAS IMPORTANTES
+======================================================================
+ - VISIBILIDAD: GitHub Pages gratis solo funciona con repositorios PUBLICOS. Eso
+   significa que cualquiera puede ver el codigo de la app. Si prefieres que sea
+   privado, tienes dos opciones: (1) un repositorio privado solo para compilar la
+   APK (funciona gratis; omite la parte A) o (2) una cuenta de pago de GitHub.
+ - DATOS: cada persona guarda sus fichajes solo en su movil. Si desinstala la app o
+   borra los datos del navegador, se pierden: hay que usar "Exportar copia"
+   (Ajustes) de vez en cuando. En iPhone, Safari puede borrar los datos de webs que
+   llevan semanas sin abrirse.
+ - Si algo falla en "Actions" (cruz roja), abre esa ejecucion, copia el mensaje de
+   error de la linea en rojo y mandamelo para corregirlo.
